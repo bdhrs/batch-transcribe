@@ -1,0 +1,22 @@
+# audio and run data — never commit
+todo/
+finished/
+logs/
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+
+# caches
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# build leftovers of uv tool install -e (regenerated on every install)
+*.egg-info/
+build/
+dist/
+
+# secrets
+keys.env

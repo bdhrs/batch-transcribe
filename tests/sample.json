@@ -1,0 +1,24 @@
+{
+"schema_version": 1,
+"tool_version": "2.0",
+"created_utc": "2026-11-03T00:00:00Z",
+"source": {"name":"clip-60s.wav","bytes":5760078,"duration_s":60.0,"sha256":"b08a21b3e417d5ecc9e41f98ab4c7f1332500c4077e1445e84e931ce3bab3787"},
+"asr": {"engine":"faster-whisper","model":"medium","language":"en","vad":true,"beam_size":5,"hotwords":null},
+"speakers": {"engine":"pyannote community-1","hint":null,"found":2},
+"segments": [
+{"start":0.3,"end":7.3,"speaker":"Speaker 1","text":"We're about a week into working with com"},
+{"start":7.3,"end":10.3,"speaker":"Speaker 1","text":"So do you mind if I get Sam up to sp"},
+{"start":10.3,"end":11.3,"speaker":"Speaker 1","text":"I think you should."},
+{"start":11.3,"end":15.3,"speaker":"Speaker 1","text":"So it will be a bit of a recap."},
+{"start":15.3,"end":17.3,"speaker":"Speaker 1","text":"Recaps are good."},
+{"start":17.3,"end":26.3,"speaker":"Speaker 1","text":"So I will go through the thought process"},
+{"start":26.3,"end":27.3,"speaker":"Speaker 1","text":"Sure."},
+{"start":27.3,"end":40.3,"speaker":"Speaker 1","text":"So the goal is to develop the state of c"},
+{"start":40.3,"end":45.3,"speaker":"Speaker 1","text":"Like find its near enemies."},
+{"start":45.3,"end":52.3,"speaker":"Speaker 1","text":"It's obvious opposite would be cruelty b"},
+{"start":52.3,"end":65.22,"speaker":"Speaker 2","text":"So I normally start with a couple of que"},
+{"start":65.22,"end":68.22,"speaker":"Speaker 2","text":"Do you experience suffering?"},
+{"start":68.22,"end":74.22,"speaker":"Speaker 2","text":"Physically, mentally is suffering the re"},
+{"start":74.22,"end":75.22,"speaker":"Speaker 2","text":"Yes."}
+]
+}
