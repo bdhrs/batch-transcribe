@@ -1,0 +1,10 @@
+# AGENTS.md — batch transcription
+
+- Two scripts, both run from this folder. `transcribe.py`: audio in `todo/` becomes transcripts with Speaker 1..N and the audio in `finished/` (`just transcribe`, or `just night` to hold the machine awake and run at low priority; the installed command `batch-transcribe` is the same tool for explicit input and output folders). `polish.py`: a raw transcript gets an LLM second pass and a summary, `finished/<name>_polished.md` and `finished/<name>_summary.md` (`just polish`). See `README.md` for flags, exit codes and measured speed.
+- **Polishing needs source documents** (texts that give the language, the idiom and the spelling of names and Pāḷi terms). Ask the user which to use, unless they gave `--sources` or `--course`. Match a transcript to its course by its **title** with `--course <folder of chapter .md files>`, never by day number: day 17 of one course is not day 17 of another. With nothing found the tool warns and goes on.
+- The one polisher lives here. Do not write another per project, and do not call a model by hand on a transcript. The model is reached through the `pi` command (`deepseek-flash`); no key sits in this folder.
+- Tests: `uv run --no-project --with pytest pytest tests/` (no heavy packages). The real speaker engine check is `uv run tests/check_diarize_contract.py`.
+- Never touch `todo/`, `finished/` or `logs/` while a run is active; they hold a long job's files. Test live behaviour in a scratch copy of the script, and never run the tool from a folder inside this one without `BATCH_TRANSCRIBE_HOME` set: `uv run` would pick up this folder's project and write run logs into the real `logs/`.
+- Never commit audio (mp3, wav, m4a), transcripts (raw, polished or summaries), `todo/`, `finished/`, `logs/`, caches or `*.egg-info/`. Reviewers work in a scratch copy and never write into this folder.
+- Models load cache-first (`~/.cache/batch-transcribe/`); a cached model must never need the network. Child programs run in their own session so a terminal Ctrl-C does not kill them.
+- Never print or read a token. The Hugging Face login is saved by `hf auth login`.
